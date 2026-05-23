@@ -1,0 +1,58 @@
+/* _variables.css */
+:root {
+    --blue: #4b22ff;
+    --pink: #ff85c1;
+    --pink-light: #ffb6d9;
+    --cream: #fff5f0;
+    --yellow: #ffeb3b;
+    --neon-green: #00e5a3;
+    --black: #000000;
+    --white: #ffffff;
+    --grey-dark: #555555;
+    --border-thick: 4px solid var(--black);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Control global de iconos SVG del DeckBuilder */
+.sd-action-btn svg,
+.config-toggle-btn svg,
+.chat-toggle-btn svg,
+.menu-item-btn svg,
+.folder-btn-item svg,
+.dynamic-header-title svg {
+    fill: none !important;
+    stroke: var(--black) !important;
+    stroke-width: 2.5px !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    transition: stroke 0.1s ease;
+}
+
+.dynamic-header-title svg,
+.dynamic-header-title svg path {
+    stroke: #ffffff !important;
+    fill: none !important;
+}
+
+/* Scrollbars Globales del Contenedor */
+.deckbuilder-main-container div::-webkit-scrollbar {
+    width: 10px;
+}
+
+.deckbuilder-main-container div::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-left: var(--border-thick);
+}
+
+.deckbuilder-main-container div::-webkit-scrollbar-thumb {
+    background: var(--black);
+    border: 1px solid #ffffff;
+}
+
+.deckbuilder-main-container div::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-green);
+}

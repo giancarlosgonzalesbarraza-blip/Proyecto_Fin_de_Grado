@@ -1,0 +1,108 @@
+/* _sidebar-folders.css */
+
+/* =======================================================================
+   SISTEMA DE CARPETAS IZQUIERDA (CIBER-COBALTO OSCURO)
+   ======================================================================= */
+.folder-list-container {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    width: 100%;
+    background: transparent;
+    box-shadow: none !important;
+}
+
+/* Ítems / Botones base de las carpetas */
+button.folder-btn-item {
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    text-align: left !important;
+    box-shadow: none !important;
+}
+
+.folder-inner-layout {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 11px 20px !important;
+
+    /* Texto contrastado usando el tono 'Texto oscuro' (#0d1117) adaptado a opacidad clara para el fondo oscuro */
+    color: rgba(200, 215, 255, 0.5) !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border-left: 3px solid transparent !important;
+}
+
+/* CONTENEDOR DE ICONOS UNIFICADO (Alineación vertical fija) */
+.folder-icon-container {
+    margin-right: 20px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    text-align: center;
+}
+
+/* Decoraciones y variantes de iconos internos */
+.folder-icon-dots {
+    font-size: 9px;
+    letter-spacing: -1px;
+    opacity: 0.4;
+}
+
+.folder-icon-plus {
+    font-size: 14px;
+}
+
+/* Control dinámico del color en los SVGs del Sidebar */
+.folder-icon-container svg {
+    stroke: currentColor !important;
+    fill: transparent !important;
+    transition: stroke 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Efecto Hover reactivo (Utiliza 'Cards hover' #1a2035) */
+button.folder-btn-item:hover .folder-inner-layout {
+    color: #ffffff !important;
+    background: #1a2035 !important;
+    padding-left: 24px !important;
+}
+
+/* Carpeta seleccionada / Activa (Utiliza 'Bordes' #243048 para destacar con fuerza) */
+button.folder-btn-item.active .folder-inner-layout {
+    background: #243048 !important;
+    color: #ffffff !important;
+    border-left: 3px solid #2d3c5e !important;
+    /* Indicador lateral usando 'Separadores' */
+    font-weight: 800;
+    box-shadow: inset 5px 0px 0px #0a0e1a !important;
+    /* Sombra interna sutil */
+}
+
+/* Línea divisoria adaptada con el color 'Separadores' (#2d3c5e) */
+.folder-separator {
+    height: 1px;
+    background: #2d3c5e !important;
+    margin: 15px 20px;
+}
+
+/* Botón dinámico estático de "+ (add folder)" integrado al layout */
+button.folder-btn-item.add-folder-btn .folder-inner-layout {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+button.folder-btn-item.add-folder-btn:hover .folder-inner-layout {
+    background: #1a2035 !important;
+    /* Mantiene la consistencia con el hover base */
+    color: #ffffff !important;
+}

@@ -1,0 +1,137 @@
+/* _components-ui.css */
+
+/* --- CONFIG, NOTIFICACIONES Y BOTONES DE ENCABEZADO --- */
+.config-background-wrapper {
+    position: absolute;
+    top: 0px;
+    right: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.config-background-wrapper svg {
+    display: block;
+}
+
+button.config-toggle-btn,
+button.chat-toggle-btn,
+.config-background-wrapper>button,
+.config-background-wrapper .notification-trigger-btn {
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: var(--border-thick) !important;
+    box-shadow: 4px 4px 0px var(--black) !important;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 0px !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+button.config-toggle-btn:hover,
+button.chat-toggle-btn:hover,
+.config-background-wrapper>button:hover {
+    transform: translate(2px, 2px) !important;
+    box-shadow: 2px 2px 0px var(--black) !important;
+    background: var(--yellow) !important;
+}
+
+/* Desplegables Comunes */
+.config-dropdown-menu,
+.activity-center-dropdown {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    background: #ffffff !important;
+    border: var(--border-thick) !important;
+    width: 280px !important;
+    padding: 15px !important;
+    box-shadow: 5px 5px 0px var(--black) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2000;
+    border-radius: 0px !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+}
+
+.menu-title,
+.activity-center-title {
+    font-size: 11px !important;
+    color: var(--black) !important;
+    margin: 0 0 4px 0 !important;
+    text-transform: uppercase !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.05em !important;
+    border-bottom: 3px solid var(--neon-green) !important;
+    padding-bottom: 6px !important;
+}
+
+/* Botones del menú de fondos */
+button.menu-item-btn {
+    background: #ffffff !important;
+    border: var(--border-thick) !important;
+    color: var(--black) !important;
+    padding: 10px !important;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 4px 4px 0px var(--black) !important;
+    border-radius: 0px !important;
+    width: 100%;
+    transition: all 0.1s ease;
+}
+
+button.menu-item-btn:hover {
+    background: var(--yellow) !important;
+    transform: translate(2px, 2px) !important;
+    box-shadow: 2px 2px 0px var(--black) !important;
+}
+
+button.menu-item-btn.active {
+    background: var(--black) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+button.menu-item-btn.active svg {
+    stroke: #ffffff !important;
+}
+
+.bg-thumbnail {
+    width: 100%;
+    height: 60px;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid var(--black);
+}
+
+/* inputs del buscador central */
+input.no-border-input {
+    background: #ffffff;
+    border: var(--border-thick);
+    color: var(--black);
+    padding: 6px 10px;
+    font-size: 12px;
+    height: 44px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    box-shadow: 4px 4px 0px var(--black);
+    margin-left: 30px;
+}
+
+input.no-border-input:focus {
+    background: var(--yellow);
+    outline: none;
+}

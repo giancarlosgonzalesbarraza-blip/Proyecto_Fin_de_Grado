@@ -1,0 +1,447 @@
+/* ==========================================================================
+   ESTILOS BASE GLOBALES Y CONFIGURACIÓN SHOWDOWN DARK MODE
+   ========================================================================== */
+
+element {}
+
+body {
+  color: white;
+  font-size: 11pt;
+  font-family: Verdana, Helvetica, Arial, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark .userlist,
+.dark .pm-buttonbar button,
+.dark .chat-log-add,
+.dark .pm-window h3,
+.dark .pm-log,
+.dark .newsentry {
+  border-color: #5A5A5A;
+}
+
+.dark .pm-log {
+  color: #DDD;
+}
+
+.pm-log {
+  color: black;
+  word-wrap: break-word;
+}
+
+.newsentry {
+  font-size: 9pt;
+  padding: 1px 10px;
+  border-bottom: 1px solid #AAAAAA;
+  border-bottom-color: rgb(170, 170, 170);
+}
+
+
+/* ==========================================================================
+   CONFIGURACIÓN BASE ESTILO SHOWDOWN (Bajo Navbar fija de 146px)
+   ========================================================================== */
+
+.sd-page-wrapper {
+  background-color: transparent;
+  height: calc(100vh - 146px);
+  /* Ocupa exactamente el espacio restante */
+  width: 100vw;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #333333;
+  overflow: hidden;
+  /* Evita scrolls generales en la ventana */
+  box-sizing: border-box;
+}
+
+.sd-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  /* Izquierda flexible, Derecha fija */
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  gap: 15px;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+/* 
+   Contenedor genérico estilo "Panel" modificado con soporte de fondos transparentes
+   y filtros de desenfoque para máxima legibilidad.
+*/
+.sd-box {
+  background: rgba(34, 34, 34, 0.85);
+  /* Fondo oscuro translúcido */
+  backdrop-filter: blur(4px);
+  /* Efecto de cristal esmerilado */
+  -webkit-backdrop-filter: blur(4px);
+  /* Soporte para Safari */
+  border: 1px solid #5a5a5a;
+  border-radius: 5px;
+  padding: 12px;
+  margin-bottom: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.2);
+  color: #eeeeee;
+  /* Texto claro para contrastar */
+}
+
+
+/* ==========================================================================
+   COLUMNA IZQUIERDA: PERFIL Y BUSCADOR (Scroll independiente)
+   ========================================================================== */
+
+.sd-left-panel {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  height: 100%;
+  padding-right: 5px;
+}
+
+/* Mini bloque de Perfil */
+.profile-mini-card {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.sd-avatar-wrapper {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: 1px solid #5a5a5a;
+  background: #222222;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.sd-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sd-camera-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+  padding: 3px;
+  cursor: pointer;
+  border-top-left-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sd-profile-details {
+  flex-grow: 1;
+}
+
+/* Inputs y Botones Estilo Clásico */
+.sd-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sd-label {
+  font-weight: bold;
+  font-size: 13px;
+  color: #dddddd;
+}
+
+.sd-input {
+  background: #2a2a2a;
+  border: 1px solid #5a5a5a;
+  padding: 5px 8px;
+  font-size: 13px;
+  border-radius: 3px;
+  color: #ffffff;
+  outline: none;
+}
+
+.sd-input:focus {
+  border-color: #66afe9;
+  background: #333333;
+}
+
+.sd-btn {
+  background: #3a3a3a;
+  border: 1px solid #5a5a5a;
+  padding: 4px 10px;
+  font-size: 13px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #eeeeee;
+}
+
+.sd-btn:hover {
+  background: #4a4a4a;
+  border-color: #777777;
+}
+
+.sd-btn-success {
+  background: #228b22;
+  color: white;
+  border-color: #1c721c;
+}
+
+.sd-btn-success:hover {
+  background: #1c721c;
+}
+
+.sd-user-status {
+  margin: 5px 0 0 0;
+  font-size: 11px;
+  color: #aaaaaa;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-online {
+  color: #22c55e;
+  fill: #22c55e;
+}
+
+/* Buscador */
+.sd-section-title {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 1px solid #5a5a5a;
+  padding-bottom: 4px;
+  color: #ffffff;
+}
+
+.sd-search-bar {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.sd-search-icon {
+  position: absolute;
+  left: 10px;
+  color: #aaaaaa;
+  display: flex;
+  align-items: center;
+}
+
+.sd-input-search {
+  width: 100%;
+  padding: 6px 8px 6px 32px;
+  background: #2a2a2a;
+  border: 1px solid #5a5a5a;
+  font-size: 13px;
+  border-radius: 3px;
+  color: #ffffff;
+  outline: none;
+}
+
+/* Resultados de búsqueda en Lista compacta */
+.sd-results-container {
+  margin-top: 10px;
+  background: #222222;
+  border: 1px solid #5a5a5a;
+  border-radius: 3px;
+  padding: 8px;
+}
+
+.sd-results-meta {
+  font-size: 11px;
+  color: #aaaaaa;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.sd-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sd-result-row {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  background: #2a2a2a;
+  border: 1px solid #444444;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.sd-result-row:hover {
+  background: #34495e;
+  border-color: #5dade2;
+}
+
+.sd-result-thumb {
+  width: 30px;
+  height: 42px;
+  object-fit: contain;
+  margin-right: 10px;
+  background: #111111;
+  border-radius: 2px;
+}
+
+.sd-result-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  flex-grow: 1;
+}
+
+.sd-btn-add {
+  background: none;
+  border: none;
+  color: #5dade2;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+
+/* ==========================================================================
+   COLUMNA DERECHA: SIDEBAR (Estilo Active Rooms Translúcido)
+   ========================================================================== */
+
+.sd-right-sidebar {
+  background: rgba(34, 34, 34, 0.85);
+  /* Adaptado a juego con las cajas (.sd-box) */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid #5a5a5a;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sd-sidebar-header {
+  background: rgba(17, 17, 17, 0.6);
+  padding: 10px;
+  border-bottom: 1px solid #5a5a5a;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.sd-sidebar-header h4 {
+  margin: 0;
+  font-size: 12px;
+  color: #dddddd;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.sd-sidebar-content {
+  padding: 10px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.sd-empty-text {
+  font-size: 12px;
+  color: #888888;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Rejilla interna para mostrar miniaturas de cartas deseadas */
+.sd-whitelist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sd-card-item {
+  position: relative;
+  aspect-ratio: 2.5 / 3.5;
+  background: #111111;
+  border: 1px solid #444444;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sd-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Efectos hover en cartas laterales */
+.sd-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.sd-card-item:hover .sd-card-overlay {
+  opacity: 1;
+}
+
+.sd-btn-remove {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.sd-btn-remove:hover {
+  background: #dc2626;
+}
+
+
+/* UTILS */
+.sd-loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE (Adaptación limpia a colapso vertical en móviles)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .sd-page-wrapper {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .sd-main-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .sd-right-sidebar {
+    height: 450px;
+  }
+}

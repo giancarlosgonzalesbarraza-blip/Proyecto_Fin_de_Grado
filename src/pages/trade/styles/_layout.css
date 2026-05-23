@@ -1,0 +1,73 @@
+/* _layout.css */
+
+.trade-main-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 120px;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.trade-main-container>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* SCROLLBAR PERSONALIZADO DEL LAYOUT */
+.trade-main-container div::-webkit-scrollbar {
+    width: 8px;
+}
+
+.trade-main-container div::-webkit-scrollbar-thumb {
+    background: #393d46;
+    border-radius: 4px;
+}
+
+.trade-main-container div::-webkit-scrollbar-thumb:hover {
+    background: #4a4f5a;
+}
+
+/* =======================================================================
+   CORRECCIÓN ESTRUCTURAL DEL CHAT (FIJO AL LAYOUT DE LA PANTALLA)
+   ======================================================================= */
+.global-chat-root,
+div[class*="chat_component"],
+div[class*="chat-container"] {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    z-index: 9999 !important;
+    /* Por encima de todo el layout */
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    /* Evita que el contenedor del chat use el scroll del trade */
+}
+
+/* La cabecera (donde está la X) se queda clavada arriba */
+.global-chat-root .chat-header,
+div[class*="chat-header"] {
+    position: sticky !important;
+    top: 0 !important;
+    flex-shrink: 0 !important;
+    z-index: 10 !important;
+}
+
+/* El scroll pertenece únicamente a los mensajes */
+.global-chat-root .chat-messages,
+div[class*="chat-messages"],
+div[class*="messages-container"] {
+    flex: 1 !important;
+    overflow-y: auto !important;
+}
+
+/* La barra de escritura se queda abajo */
+.global-chat-root .chat-input-bar,
+div[class*="chat-input"] {
+    flex-shrink: 0 !important;
+}

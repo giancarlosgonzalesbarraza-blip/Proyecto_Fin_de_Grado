@@ -1,0 +1,563 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syne:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue: #4b22ff;
+  --pink: #ff85c1;
+  --pink-light: #ffb6d9;
+  --cream: #fff5f0;
+  --yellow: #ffeb3b;
+  --black: #000000;
+  --border-thick: 4px solid var(--black);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--cream);
+  color: var(--black);
+  /* PREVENCIÓN: Permitimos scroll vertical siempre en el cuerpo de la app */
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+/* NAVBAR AJUSTADA */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 22px 3%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  transition: 0.3s ease;
+}
+
+.navbar.scrolled {
+  padding: 14px 3%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+/* Grupo Izquierdo: Logo + Links */
+.nav-left-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  background: white;
+}
+
+.nav-links a {
+  font-family: 'Space Grotesk', sans-serif;
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 800;
+  padding: 10px 18px;
+  font-size: 14px;
+  display: block;
+  transition: 0.2s;
+  text-transform: uppercase;
+}
+
+.nav-links a.active {
+  background: var(--yellow);
+}
+
+.nav-links a:hover {
+  background: var(--pink-light);
+}
+
+/* Grupo Derecho: Shop + Login/User (CORREGIDO PARA ALINEACIÓN) */
+.nav-right-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  /* Evita que el logout baje */
+}
+
+/* Botón Shop: Ajustado para altura consistente */
+.shop-btn {
+  background: var(--black);
+  color: white;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+  transition: 0.2s;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.shop-btn:hover {
+  background: var(--blue);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+/* Botón Login: Ajustado para altura consistente */
+.login-btn {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--yellow);
+  color: var(--black);
+  height: 46px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  font-weight: 900;
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0 var(--black);
+  transition: 0.2s;
+  cursor: pointer;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.login-btn:hover {
+  background: white;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+/* ESTADO AUTENTICADO (PERFIL) CORREGIDO */
+.user-profile-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: var(--border-thick);
+  height: 46px;
+  /* Altura igual al resto */
+  padding: 0 12px 0 6px;
+  box-shadow: 4px 4px 0 var(--black);
+  transition: 0.2s;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.user-profile-nav:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+.nav-avatar {
+  width: 32px;
+  height: 32px;
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  object-fit: cover;
+}
+
+.nav-username {
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Botón de Logout: Ajustado para encajar perfectamente a la derecha */
+.logout-btn {
+  background: var(--pink-light);
+  color: var(--black);
+  border: var(--border-thick);
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0 var(--black);
+  transition: 0.2s;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.logout-btn:hover {
+  background: #ff5252;
+  color: white;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+/* HOME SLIDER */
+.home-slider-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* El overflow hidden solo aplicará internamente a este contenedor slider */
+  overflow: hidden;
+  border-bottom: var(--border-thick);
+  background-color: var(--black);
+}
+
+.home-slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.home-slider-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+.new-home-content {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5%;
+  gap: 80px;
+}
+
+.dialogue-container {
+  position: relative;
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 10;
+}
+
+.skew-text {
+  transform: skewX(-10deg);
+  display: inline-block;
+}
+
+.bubble-black-title {
+  background: var(--black);
+  color: white;
+  padding: 8px 25px;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  display: inline-block;
+  border: 3px solid white;
+  transform: skewX(10deg);
+}
+
+.main-info-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.bubble-white-large {
+  position: relative;
+  background: white;
+  color: var(--black);
+  padding: 40px 50px;
+  border: var(--border-thick);
+  box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.3);
+  transform: skewX(10deg);
+  max-width: 700px;
+}
+
+.event-label {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.event-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(30px, 4vw, 54px);
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.bubble-black-small {
+  background: var(--black);
+  color: white;
+  padding: 10px 20px;
+  display: inline-block;
+  margin-top: 15px;
+  font-weight: 700;
+  transform: skewX(10deg);
+  border: 2px solid white;
+}
+
+.bubble-black-small.alt {
+  margin-left: 10px;
+}
+
+.poke-pixel {
+  position: absolute;
+  width: 120px;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.volcarona {
+  top: -60px;
+  left: -60px;
+  transform: rotate(-10deg);
+}
+
+.ribombee {
+  bottom: -30px;
+  right: -40px;
+  transform: rotate(-10deg);
+}
+
+.visuals-container {
+  flex: 0 1 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cards-stack {
+  position: relative;
+  height: 480px;
+  width: 340px;
+  z-index: 5;
+  margin-bottom: 40px;
+}
+
+.home-featured-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: zoom-in;
+}
+
+.card-pos-0 {
+  transform: rotate(-6deg) translateX(-30px);
+  z-index: 3;
+}
+
+.card-pos-1 {
+  transform: rotate(6deg) translateX(30px);
+  z-index: 2;
+}
+
+.home-featured-card:hover {
+  transform: scale(1.05) rotate(0deg);
+  z-index: 10;
+}
+
+.btn-mas-informacion {
+  background: var(--yellow);
+  color: var(--black);
+  border: var(--border-thick);
+  padding: 15px 40px;
+  font-weight: 900;
+  font-size: 1.2rem;
+  box-shadow: 8px 8px 0 var(--black);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 3px solid white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+}
+
+.slider-btn.prev {
+  left: 30px;
+}
+
+.slider-btn.next {
+  right: 30px;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+}
+
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+.slider-dot.active {
+  background: var(--yellow);
+  transform: scale(1.3);
+}
+
+.section {
+  padding: 100px 8%;
+  border-bottom: var(--border-thick);
+}
+
+.footer-retro {
+  background: var(--black);
+  color: white;
+  padding: 80px 8% 40px;
+  border-top: 10px solid var(--blue);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.footer-bottom {
+  margin-top: 60px;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.card-zoom-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.card-zoom-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+}
+
+@media (max-width: 1024px) {
+  .new-home-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding-top: 120px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+/*Solo para el boton de  actualizar la base de datos, no es parte del diseño final*/
+/* --- ESTILO PARA EL BOTÓN DE SYNC (DEV ONLY) --- */
+
+.sync-dev-btn {
+  background: #000000;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  padding: 8px;
+  margin-right: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+}
+
+.sync-dev-btn:hover {
+  background: #ffeb3b;
+  /* Amarillo brillante como tus otros acentos */
+  color: #000000;
+  border-color: #000000;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.sync-dev-btn:active {
+  transform: translate(0px, 0px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+/* Animación de giro cuando está sincronizando */
+.sync-dev-btn.spinning svg {
+  animation: spin-sync 1.2s linear infinite;
+}
+
+@keyframes spin-sync {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Ajuste opcional para móviles si el nav se amontona */
+@media (max-width: 768px) {
+  .sync-dev-btn {
+    padding: 6px;
+    margin-right: 8px;
+  }
+
+  .sync-dev-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}

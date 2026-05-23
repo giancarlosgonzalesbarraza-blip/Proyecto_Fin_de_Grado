@@ -1,0 +1,9 @@
+/* _variables.css */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Nota: Asegúrate de que las variables como --black, --border-thick y --yellow 
+   estén declaradas aquí o en tu archivo global de temas si usas :root */

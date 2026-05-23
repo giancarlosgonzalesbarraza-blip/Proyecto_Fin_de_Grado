@@ -1,0 +1,91 @@
+/* _layout.css */
+.deckbuilder-main-container {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 140px;
+    background-color: var(--cream);
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--black);
+    overflow: hidden;
+}
+
+.deckbuilder-main-container>* {
+    position: relative;
+    z-index: 1;
+}
+
+.html-main-wrapper {
+    height: calc(100vh - 140px) !important;
+    width: 100%;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Paneles independientes */
+
+.html-folder-pane {
+    width: 210px !important;
+    height: 100% !important;
+    /* Fondo oscuro semitransparente para que se fusione con la ilustración */
+    background: rgba(15, 15, 20, 0.65) !important;
+    /* El blur hace el efecto "cristal esmerilado" sobre el dibujo de fondo */
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    /* Mantenemos el estilo Neobrutalista pero adaptado al modo oscuro */
+    border: var(--border-thick) !important;
+    border-color: #1a1a1a !important;
+    /* Borde oscuro limpio */
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5) !important;
+    overflow-y: auto !important;
+    flex-shrink: 0 !important;
+    padding: 15px 0 !important;
+    /* Espaciado interno para que respire */
+}
+
+.html-center-panel {
+    flex: 1;
+    height: 100% !important;
+    overflow-y: auto !important;
+    padding-bottom: 40px;
+}
+
+.html-right-pane {
+    height: 100% !important;
+    overflow-y: auto !important;
+    flex-shrink: 0;
+    padding-bottom: 40px;
+}
+
+/* Spacers e Internos menores */
+.folder-inner-layout {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-left: 2px;
+}
+
+.folder-icon-margin {
+    margin-right: 8px;
+}
+
+.header-icon-margin {
+    margin-right: 12px;
+}
+
+.html-folder-flex-spacer {
+    flex: 1;
+}
+
+.html-roomlist-padding {
+    padding: 10px;
+}
+
+.html-ranking-spacing {
+    margin-bottom: 25px;
+}

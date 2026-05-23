@@ -1,0 +1,15 @@
+/* _responsive.css */
+
+@media (max-width: 768px) {
+
+    /* Ajuste para que el chat ocupe todo el ancho en móviles si es necesario */
+    .global-chat-root,
+    div[class*="chat_component"] {
+        width: 100% !important;
+    }
+
+    .trade-main-container .config-background-wrapper {
+        right: 10px;
+        top: 100px;
+    }
+}

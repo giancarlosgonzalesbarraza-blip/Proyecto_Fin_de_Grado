@@ -1,0 +1,507 @@
+/* _decks-and-content.css */
+
+/* =======================================================================
+   PANEL CENTRAL: MAZOS DEL USUARIO
+   ======================================================================= */
+.dynamic-center-header {
+    margin-bottom: 24px;
+}
+
+.header-controls-flex {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    margin-left: 30px;
+}
+
+.dynamic-header-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+    color: #ffffff;
+    margin-left: 30px;
+    gap: 12px;
+}
+
+.title-text {
+    font-family: 'Syne', sans-serif;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+/* Clon de la Navbar aplicada a New Team y Volver */
+button.no-border-btn#new-team-button,
+button.btn-back-list {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 44px !important;
+    white-space: nowrap !important;
+    position: relative !important;
+    padding: 2px 12px !important;
+    top: 0px !important;
+    border-radius: 0px !important;
+    box-sizing: border-box !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    z-index: 2 !important;
+    font-family: 'Space Grotesk', Verdana, sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+    background: #ffffff !important;
+    border: 4px solid #000000 !important;
+    box-shadow: none !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease, z-index 0.1s ease;
+}
+
+button.no-border-btn#new-team-button {
+    width: 125px !important;
+    min-width: 125px !important;
+    margin: 0 -4px 0 0 !important;
+    gap: 6px !important;
+}
+
+button.btn-back-list {
+    width: 105px !important;
+    min-width: 105px !important;
+    margin: 0 0 15px 30px !important;
+}
+
+button.no-border-btn#new-team-button:hover,
+button.btn-back-list:hover {
+    background: #e2e8f0 !important;
+    color: #000000 !important;
+    transform: translate(2px, 2px) !important;
+    z-index: 10 !important;
+}
+
+.new-team-svg {
+    width: 22px !important;
+    height: 22px !important;
+    margin-right: 8px;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+button#new-team-button .new-team-svg circle,
+button#new-team-button .new-team-svg line {
+    stroke: var(--black) !important;
+}
+
+/* =======================================================================
+   LISTADO DE EQUIPOS / RANKINGS
+   ======================================================================= */
+.teamlist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    margin-left: 30px;
+    align-items: center;
+}
+
+.team-li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+.team-li .rank-slot,
+.rank-slot {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 600px !important;
+    height: 62px !important;
+    padding: 0 12px !important;
+    background: #eef2ff !important;
+    /* blanco con tinte azulado frío */
+    border: 2px solid #1a1f35 !important;
+    /* borde casi negro, acorde al fondo */
+    gap: 12px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: 0 !important;
+    box-shadow: 5px 5px 0px #1a2a5e !important;
+    /* sombra azul muy oscuro, del tono del fondo */
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.team-li .rank-slot:hover,
+.rank-slot:hover {
+    background: #dde4ff !important;
+    transform: translate(2px, 2px) !important;
+    box-shadow: 3px 3px 0px #1a2a5e !important;
+}
+
+.rank-number {
+    font-size: 16px;
+    font-weight: 900;
+    color: #1a1f35;
+    min-width: 25px;
+}
+
+.rank-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.rank-name {
+    font-weight: 800;
+    color: #1a1f35;
+    font-size: 13px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rank-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4a5080;
+}
+
+.rank-icons {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    min-width: 80px;
+}
+
+/* =======================================================================
+   BOTONES DE EDICIÓN (EDIT / COPY / TRASH)
+   ======================================================================= */
+.team-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button.sd-action-btn,
+.team-actions button {
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    width: 42px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    position: relative;
+    z-index: 2;
+    background: #ffffff !important;
+    border: var(--border-thick) !important;
+    box-shadow: 4px 4px 0px var(--black) !important;
+    border-radius: 0px !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+button.sd-action-btn:hover,
+.team-actions button:hover {
+    background: #edf2f7 !important;
+    transform: translate(2px, 2px) !important;
+    box-shadow: 2px 2px 0px var(--black) !important;
+    z-index: 10;
+}
+
+button.sd-action-btn.delete:hover,
+.team-actions button.delete:hover {
+    background: #cbd5e1 !important;
+}
+
+/* =======================================================================
+   SPRITES POKÉMON
+   ====================================================================== */
+.picon {
+    width: 40px;
+    height: 30px;
+    display: inline-block;
+    background: transparent url(https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png?v21) no-repeat;
+    filter: drop-shadow(1px 1px 0px var(--black));
+}
+
+.p1 {
+    background-position: -160px -450px;
+}
+
+.p4 {
+    background-position: -120px -690px;
+}
+
+/* =======================================================================
+   SECCIÓN DERECHA: ACTIVITY CENTER & ROOMS
+   ======================================================================= */
+.blocklink {
+    display: block;
+    margin: 6px 0px;
+    padding: 10px 14px;
+    border: var(--border-thick);
+    background: #ffffff;
+    text-decoration: none;
+    color: var(--black);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 0px var(--black);
+    transition: all 0.1s ease;
+}
+
+.blocklink:hover {
+    background: #edf2f7 !important;
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px var(--black);
+}
+
+.roomlist h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 20px 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    /* Línea neón verde cambiada a un blanco translúcido sutil */
+    padding-bottom: 6px;
+}
+
+.activity-center-body {
+    max-height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activity-item {
+    padding: 12px !important;
+    border: var(--border-thick) !important;
+    background-color: #ffffff !important;
+    box-shadow: 3px 3px 0px var(--black) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.activity-item:hover {
+    background-color: #f7fafc !important;
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px var(--black) !important;
+}
+
+.activity-item p {
+    margin: 0 0 10px 0 !important;
+    color: var(--black) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+}
+
+.activity-item button {
+    background: #ffffff !important;
+    color: var(--black) !important;
+    border: var(--border-thick) !important;
+    width: 100% !important;
+    padding: 6px !important;
+    border-radius: 0px !important;
+    cursor: pointer !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    box-shadow: 2px 2px 0px var(--black) !important;
+    transition: all 0.1s ease;
+}
+
+.activity-item button:hover {
+    background: #cbd5e1 !important;
+    transform: translate(1px, 1px) !important;
+    box-shadow: 1px 1px 0px var(--black) !important;
+}
+
+.update-container {
+    width: 100%;
+    max-width: 466px;
+}
+
+.update-box {
+    min-height: 48px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #ffffff;
+    border: var(--border-thick);
+    box-shadow: 5px 5px 0px var(--black);
+    margin-bottom: 12px;
+    color: var(--black);
+}
+
+.update-box strong {
+    color: #ffffff;
+    background: #2d3748;
+    /* Cambiado de verde neón a un gris oscuro minimalista */
+    padding: 2px 6px;
+    font-weight: 900;
+}
+
+.update-date {
+    font-size: 11px;
+    font-weight: 800;
+    color: #555555;
+    margin-left: 12px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+/* =======================================================================
+   MODAL DE CONFIRMACIÓN DE BORRADO
+   ======================================================================= */
+.delete-warning-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 350px;
+    padding: 14px !important;
+    background-color: #f7fafc !important;
+    border: var(--border-thick) !important;
+    box-shadow: 5px 5px 0px var(--black) !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    position: relative;
+    z-index: 5;
+}
+
+.delete-warning-text {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    color: var(--black) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    margin: 0 !important;
+}
+
+.delete-warning-text span {
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border: 1px solid var(--black);
+    display: inline-block;
+}
+
+.delete-warning-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.delete-warning-actions button {
+    flex: 1;
+    height: 38px !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 10px !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    border: var(--border-thick) !important;
+    border-radius: 0px !important;
+    box-shadow: 3px 3px 0px var(--black) !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+button.delete-btn-cancel {
+    background: #ffffff !important;
+    color: var(--black) !important;
+}
+
+button.delete-btn-cancel:hover {
+    background: #edf2f7 !important;
+    transform: translate(1px, 1px) !important;
+    box-shadow: 2px 2px 0px var(--black) !important;
+}
+
+button.delete-btn-confirm {
+    background: #cbd5e1 !important;
+    color: var(--black) !important;
+}
+
+button.delete-btn-confirm:hover {
+    background: #94a3b8 !important;
+    transform: translate(1px, 1px) !important;
+    box-shadow: 2px 2px 0px var(--black) !important;
+}
+
+/* =======================================================================
+   SISTEMA FLOTANTE SUPERIOR (CONFIG & NOTIFICACIONES)
+   ======================================================================= */
+.config-background-wrapper {
+    position: absolute;
+    top: 0px;
+    right: 25px !important;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.config-background-wrapper button.sd-action-btn {
+    width: 42px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: var(--black) !important;
+    border: var(--border-thick) !important;
+    box-shadow: 3px 3px 0px var(--black) !important;
+    border-radius: 0px !important;
+    outline: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.config-background-wrapper button.sd-action-btn:hover {
+    background: #edf2f7 !important;
+    transform: translate(1px, 1px) !important;
+    box-shadow: 2px 2px 0px var(--black) !important;
+}
+
+.notification-container {
+    position: relative;
+    display: inline-block;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #000000;
+    /* Cambiado de rojo brillante a negro sólido de alto contraste */
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--black);
+    box-shadow: 1px 1px 0px var(--black);
+    z-index: 5;
+}

@@ -1,0 +1,64 @@
+/* ==========================================
+   CONTENEDORES ESTRUCTURALES Y SCROLL
+   ========================================== */
+.index-main-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 120px;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.index-main-container>*,
+.trade-main-container>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ubicación del Selector de Configuración */
+.config-background-wrapper {
+    position: absolute;
+    top: 125px;
+    right: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.trade-main-container .config-background-wrapper {
+    top: 125px;
+    right: 25px;
+}
+
+/* Estilos de Scrollbars */
+.index-main-container *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.index-main-container *::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.index-main-container *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    border: none;
+}
+
+.index-main-container *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.index-main-container *::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.index-main-container * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}

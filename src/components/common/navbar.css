@@ -1,0 +1,347 @@
+    /* --- NAVBAR GENERAL BASE (ESTILO NEO-BRUTALISTA) --- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100% !important;
+      height: 40px !important;
+      /* REDUCIDO: Navbar base más delgada */
+      z-index: 1000;
+      box-sizing: border-box !important;
+    }
+
+    .navbar-inner {
+      max-width: 1900px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+    }
+
+    .navbar.scrolled {
+      background: transparent !important;
+      backdrop-filter: blur(5px);
+    }
+
+    /* --- CONTENEDORES DE GRUPOS --- */
+    .nav-left-group,
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding-top: 52px;
+      /* MODIFICADO: Bajados los botones un poco más respecto al tope */
+      box-sizing: border-box;
+      position: relative;
+      z-index: 5;
+    }
+
+    .nav-left-group {
+      gap: 18px;
+    }
+
+    /* --- LOGO ALINEADO AL CENTRO EXACTO DE LOS BOTONES --- */
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      /* REDUCIDO: Acorde a los nuevos botones */
+      align-self: center;
+    }
+
+    .logo img {
+      height: 38px;
+      /* REDUCIDO */
+      width: auto;
+    }
+
+    /* --- LISTAS DE NAVEGACIÓN SIMÉTRICAS --- */
+    .nav-links,
+    .nav-links-right {
+      list-style: none !important;
+      display: flex;
+      align-items: center;
+      height: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .nav-links {
+      margin-left: 15px !important;
+    }
+
+    .nav-links li,
+    .nav-links-right li {
+      list-style: none !important;
+      display: inline-block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      position: relative;
+    }
+
+    /* --- BOTONES BRUTALISTAS UNIFICADOS MÁS PEQUEÑOS --- */
+    .navbar .ps-btn {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 2px !important;
+      /* REDUCIDO */
+
+      height: 44px !important;
+      /* REDUCIDO: De 52px a 44px */
+      width: 105px !important;
+      /* REDUCIDO: De 120px a 105px para hacerlo más compacto */
+      min-width: 105px !important;
+
+      white-space: nowrap !important;
+      position: relative !important;
+      padding: 2px 12px !important;
+      /* REDUCIDO */
+
+      margin: 0 -4px 0 0 !important;
+
+      top: 0px !important;
+      border-radius: 0px !important;
+      box-sizing: border-box !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+
+      z-index: 2 !important;
+
+      /* Look & Feel Neo-Brutalista Limpio */
+      font-family: 'Space Grotesk', Verdana, sans-serif !important;
+      font-size: 12.5px !important;
+      /* REDUCIDO: De 14px a 12.5px */
+      font-weight: 800 !important;
+      text-transform: uppercase !important;
+      color: #000000 !important;
+      text-shadow: none !important;
+      /* --- BOTONES BRUTALISTAS UNIFICADOS MÁS PEQUEÑOS --- */
+      /* Cambia estas propiedades dentro de .navbar .ps-btn : */
+      background: #eef2ff !important;
+      border: 4px solid #1a1f35 !important;
+
+      box-shadow: none !important;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease, z-index 0.1s ease;
+    }
+
+    /* --- ASIGNACIÓN DE LA SOMBRA ÚNICAMENTE AL ÚLTIMO BOTÓN --- */
+    /* --- ASIGNACIÓN DE LA SOMBRA ÚNICAMENTE AL ÚLTIMO BOTÓN --- */
+    .nav-links li:last-child .ps-btn,
+    .nav-links-right li:last-child .ps-btn {
+      box-shadow: 5px 5px 0px #1a2a5e !important;
+    }
+
+    /* Variación del Perfil */
+    .navbar .ps-btn.user-profile-nav {
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 0 14px !important;
+      height: 44px !important;
+      /* REDUCIDO */
+      width: auto !important;
+      min-width: 125px !important;
+      /* REDUCIDO */
+    }
+
+    /* --- TEXTOS E ICONOS REESCALADOS --- */
+    .navbar .ps-btn span {
+      font-weight: 800 !important;
+      font-size: 12.5px !important;
+      /* REDUCIDO */
+      font-family: 'Space Grotesk', Verdana, sans-serif !important;
+      color: inherit !important;
+      text-shadow: none !important;
+      text-transform: uppercase !important;
+      background: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .nav-icon {
+      color: inherit !important;
+      font-size: 14px !important;
+      /* REDUCIDO: Iconos Lucide un poco más pequeños */
+      flex-shrink: 0 !important;
+    }
+
+    /* AVATAR OPTIMIZADO BRUTALISTA */
+    .nav-avatar {
+      width: 26px !important;
+      /* REDUCIDO */
+      height: 26px !important;
+      /* REDUCIDO */
+      border-radius: 0px !important;
+      border: 2px solid #1a1f35 !important;
+      object-fit: cover !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* --- REDONDEADOS DE EXTREMOS --- */
+    .nav-links li:first-child .ps-btn,
+    .nav-links-right li:first-child .ps-btn {
+      border-top-left-radius: 4px !important;
+    }
+
+    .nav-links li:last-child .ps-btn,
+    .nav-links-right li:last-child .ps-btn {
+      border-top-right-radius: 4px !important;
+    }
+
+    /* --- HOVER CON CONTINUIDAD Y TRASLACIÓN ADAPTADA --- */
+    .navbar .ps-btn:hover {
+      background: #dde4ff !important;
+      color: #000000 !important;
+      transform: translate(2px, 2px) !important;
+      z-index: 10 !important;
+    }
+
+    /* Ajuste de sombra simulada en hover para el último elemento */
+    /* --- HOVER --- */
+    /* Dentro de .navbar .ps-btn:hover cambia solo el hover de sombra: */
+    .nav-links li:last-child .ps-btn:hover,
+    .nav-links-right li:last-child .ps-btn:hover {
+      box-shadow: 3px 3px 0px #1a2a5e !important;
+    }
+
+    /* Hover Alerta de Logout */
+    .navbar .logout-btn:hover {
+      background: #ff5252 !important;
+      color: #ffffff !important;
+    }
+
+    /* --- PESTAÑA SELECCIONADA (.cur) --- */
+    .navbar .ps-btn.cur,
+    .navbar .ps-btn.cur:hover {
+      background: #ffeb3b !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+      transform: translate(0px, 0px) !important;
+      z-index: 6 !important;
+      cursor: default !important;
+    }
+
+    /* --- PESTAÑA SELECCIONADA (.cur) --- */
+    .nav-links li:last-child .ps-btn.cur,
+    .nav-links-right li:last-child .ps-btn.cur {
+      box-shadow: 5px 5px 0px #1a2a5e !important;
+    }
+
+    .nav-username {
+      white-space: nowrap !important;
+    }
+
+    /* BOTÓN DE SYNC (DEV ONLY) */
+    .navbar .sync-dev-btn {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 4px solid #000000 !important;
+      box-shadow: none !important;
+    }
+
+    .navbar .sync-dev-btn:hover {
+      background: #ffeb3b !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+      transform: translate(-2px, -2px) !important;
+      z-index: 12 !important;
+    }
+
+    .sync-dev-btn.spinning .nav-icon {
+      animation: spin-sync 1.2s linear infinite;
+    }
+
+    @keyframes spin-sync {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* --- ESTILO DEL LOGO RETRO CLEAN --- */
+    .navbar .ps-btn.logo-btn {
+      margin-top: 0px !important;
+      height: 44px !important;
+      /* REDUCIDO */
+      width: auto !important;
+      min-width: unset !important;
+      padding: 0 6px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      cursor: pointer !important;
+      transform: none !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    .navbar .ps-btn.logo-btn:hover {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      transform: scale(1.05) !important;
+    }
+
+    .navbar .ps-btn.logo-btn img {
+      height: 56px !important;
+      /* REDUCIDO */
+      width: auto !important;
+      display: block !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        height: auto !important;
+      }
+
+      .navbar-inner {
+        flex-direction: column;
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .nav-left-group,
+      .nav-right-group {
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        padding-top: 0 !important;
+      }
+
+      .nav-links,
+      .nav-links-right {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0 !important;
+      }
+
+      .navbar .ps-btn {
+        padding: 0 10px !important;
+        font-size: 12px !important;
+        height: 38px !important;
+        width: auto !important;
+        min-width: unset !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .navbar .ps-btn.cur {
+        height: 38px !important;
+      }
+
+      .navbar .ps-btn.logo-btn {
+        margin-top: 0 !important;
+        height: auto !important;
+      }
+    }

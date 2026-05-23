@@ -1,0 +1,383 @@
+/* Contenedor Principal del Dashboard */
+.crm-container {
+    background-color: #0b0c10;
+    min-height: 100vh;
+    color: #ffffff;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 🚀 SOLUCIÓN AL SOLAPE: Se añade padding-top para dejar espacio libre a la Navbar fija */
+.crm-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px 40px 20px;
+}
+
+/* Cabecera */
+.crm-header {
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 24px;
+}
+
+.crm-header-title-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.crm-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.crm-subtitle {
+    color: #666666;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* Sistema de Pestañas (Tabs Navigation) */
+.crm-tab-container {
+    display: flex;
+    gap: 8px;
+    background-color: #1f2833;
+    padding: 6px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    width: fit-content;
+}
+
+.crm-tab-button {
+    background: transparent;
+    border: none;
+    color: #c5a059;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.crm-tab-button:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.crm-tab-button.active {
+    background-color: #0b0c10;
+    color: #45a29e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Toast de Carga */
+.crm-loading-toast {
+    color: #45a29e;
+    font-size: 12px;
+    margin-bottom: 16px;
+    animation: crmPulse 1.5s infinite;
+}
+
+@keyframes crmPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Panel de Contenido General */
+.crm-panel-card {
+    background-color: #1f2833;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Barra de Búsqueda */
+.crm-search-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #0b0c10;
+    border-radius: 6px;
+    padding: 0 12px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    width: 100%;
+    max-width: 360px;
+}
+
+.crm-search-input {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 10px 0;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+}
+
+/* Cuadrícula de Métricas (KPIs) */
+.crm-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.crm-metric-card {
+    background-color: #1f2833;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.crm-metric-icon-box {
+    background-color: rgba(11, 12, 16, 0.6);
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.crm-metric-label {
+    margin: 0;
+    color: #666666;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.crm-metric-value {
+    margin: 4px 0 0 0;
+    font-size: 32px;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+/* Tablas de Datos (Usuarios) */
+.crm-table-container {
+    overflow-x: auto;
+}
+
+.crm-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.crm-th-row {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+}
+
+.crm-th {
+    padding: 12px 16px;
+    color: #666666;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.crm-th.text-right {
+    text-align: right;
+}
+
+.crm-tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    transition: background-color 0.2s ease;
+}
+
+.crm-tr:hover {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+.crm-td {
+    padding: 16px;
+    font-size: 14px;
+}
+
+.crm-td-id {
+    padding: 16px;
+    font-size: 11px;
+    font-family: monospace;
+    color: #666666;
+}
+
+.crm-td-name {
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #45a29e;
+}
+
+.crm-td.text-right {
+    text-align: right;
+}
+
+/* Badges y Estados */
+.crm-badge-role {
+    background-color: rgba(69, 162, 158, 0.1);
+    color: #45a29e;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.crm-status-active {
+    background-color: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.crm-status-banned {
+    background-color: rgba(255, 74, 74, 0.1);
+    color: #ff4a4a;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Botones de Moderación */
+.crm-btn-ban {
+    background-color: rgba(255, 74, 74, 0.1);
+    border: 1px solid #ff4a4a;
+    color: #ff4a4a;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.crm-btn-ban:hover {
+    background-color: #ff4a4a;
+    color: #ffffff;
+}
+
+.crm-btn-unban {
+    background-color: rgba(0, 170, 102, 0.1);
+    border: 1px solid #00aa66;
+    color: #00ff88;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.crm-btn-unban:hover {
+    background-color: #00aa66;
+    color: #ffffff;
+}
+
+/* Módulo de Trades */
+.crm-trades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.crm-trade-row {
+    background-color: #0b0c10;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.crm-trade-info-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+    align-items: center;
+}
+
+.crm-trade-text {
+    color: #cccccc;
+    font-size: 14px;
+    margin: 0;
+}
+
+.crm-btn-delete-trade {
+    background-color: rgba(255, 74, 74, 0.05);
+    border: 1px solid rgba(255, 74, 74, 0.3);
+    color: #ff4a4a;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.crm-btn-delete-trade:hover {
+    background-color: #ff4a4a;
+    color: #ffffff;
+    border-color: #ff4a4a;
+}
+
+/* Paginación */
+.crm-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 20px;
+}
+
+.crm-page-btn {
+    background-color: #0b0c10;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.crm-page-btn:hover:not(:disabled) {
+    background-color: #1f2833;
+}
+
+.crm-page-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.crm-page-indicator {
+    font-size: 13px;
+    color: #666666;
+}

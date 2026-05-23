@@ -1,0 +1,29 @@
+/* ==========================================
+   VARIABLES, COLORES Y RESET GLOBAL
+   ========================================== */
+:root {
+    --blue: #4b22ff;
+    --pink: #ff85c1;
+    --pink-light: #ffb6d9;
+    --cream: #fff5f0;
+    --yellow: #ffeb3b;
+    --neon-green: #00e5a3;
+    --black: #000000;
+    --white: #ffffff;
+    --grey-dark: #555555;
+    --border-thick: 4px solid var(--black);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    color: white;
+    font-size: 11pt;
+    font-family: 'Space Grotesk', Verdana, Helvetica, Arial, sans-serif;
+}

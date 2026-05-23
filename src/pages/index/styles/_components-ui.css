@@ -1,0 +1,201 @@
+/* _components_ui.css (Versión INDEX) */
+
+/* =======================================================================
+   SELECTOR DE FONDO (ESTILO NEOBRUTALISTA A 125PX - INDEX)
+   ======================================================================= */
+.index-main-container .config-background-wrapper {
+    position: absolute;
+    top: 125px;
+    right: 25px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Forzado con mayor especificidad para que aplique el diseño Neo-brutalista en el index */
+.index-main-container .config-background-wrapper button.sd-action-btn,
+.index-main-container .config-background-wrapper .config-toggle-btn {
+    width: 42px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: var(--black) !important;
+    border: var(--border-thick) !important;
+    box-shadow: 3px 3px 0px var(--black) !important;
+    border-radius: 0px !important;
+    outline: none;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+    cursor: pointer;
+}
+
+.index-main-container .config-background-wrapper button.sd-action-btn:hover,
+.index-main-container .config-background-wrapper .config-toggle-btn:hover {
+    background: var(--yellow) !important;
+    transform: translate(1px, 1px) !important;
+    box-shadow: 2px 2px 0px var(--black) !important;
+}
+
+.index-main-container .config-toggle-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* NOTIFICACIONES */
+.index-main-container .notification-container {
+    position: relative;
+    display: inline-block;
+}
+
+.index-main-container .notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: rgb(255, 68, 68);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--black);
+    box-shadow: 1px 1px 0px var(--black);
+    z-index: 5;
+}
+
+/* DROPDOWN MENU CONFIG */
+.config-dropdown-menu {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: #2b2c31;
+    border: 1px solid #34373b;
+    border-radius: 5px;
+    width: 240px;
+    padding: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-title {
+    font-size: 7.5pt;
+    color: #888;
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-bottom: 1px solid #444;
+    padding-bottom: 4px;
+}
+
+.menu-item-btn {
+    background: #1a1b1f;
+    border: 1px solid #444;
+    color: #ccc;
+    padding: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 8.5pt;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.menu-item-btn:hover {
+    background: #3e4149;
+    border-color: #666;
+    color: #fff;
+}
+
+.menu-item-btn.active {
+    border: 1px solid #0066cc;
+    background: rgba(0, 102, 204, 0.2);
+    color: #fff;
+}
+
+.bg-thumbnail {
+    width: 100%;
+    height: 80px;
+    border-radius: 3px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+    background-color: #000;
+}
+
+/* BOTONES ESTILO SHOWDOWN / GENERALES */
+#new-team-button,
+.new-team-btn,
+.btn-back-list,
+.sd-action-btn,
+.no-border-btn[style*="newTeamBtn"] {
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: Verdana, Helvetica, Arial, sans-serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    padding: 3px 10px;
+    background: #2b2c31 !important;
+    background: linear-gradient(to bottom, #393d46, #2b2c31) !important;
+    box-shadow: 0.5px 1px 2px rgba(255, 255, 255, 0.45), inset 0.5px 1px 1px rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid #34373b !important;
+    color: #F9F9F9 !important;
+    text-shadow: none !important;
+}
+
+#new-team-button:hover,
+.new-team-btn:hover,
+.btn-back-list:hover,
+.sd-action-btn:hover,
+.no-border-btn[style*="newTeamBtn"]:hover {
+    background: #3e4149 !important;
+    background: linear-gradient(to bottom, #646877, #3e4149) !important;
+    border-color: #50555b !important;
+    color: #FFF !important;
+}
+
+.team-actions {
+    display: flex;
+    gap: 4px;
+}
+
+/* Estilo clásico de Showdown para botones de acción genéricos */
+.index-main-container .sd-action-btn {
+    padding: 4px;
+    min-width: 30px;
+    height: 30px;
+}
+
+.sd-action-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.no-border-input {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: white;
+    padding: 5px 10px;
+    font-size: 9pt;
+}
+
+.no-border-btn:focus,
+.no-border-input:focus {
+    outline: none !important;
+}

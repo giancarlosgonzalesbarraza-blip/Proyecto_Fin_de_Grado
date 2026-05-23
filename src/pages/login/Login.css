@@ -1,0 +1,178 @@
+/* --- LOGIN PAGE STYLES --- */
+
+/* Contenedor principal para centrar el login */
+.login-screen-container {
+  min-height: 100vh;
+  /* El degradado sutil ayuda si la imagen de fondo no carga */
+  background: #1a1a1a; 
+  background-image: url('../public-images/ui/bg-login.jpg'); 
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* El cuadro blanco del Login */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border: 4px solid #000;
+  box-shadow: 12px 12px 0px #000;
+  padding: 2.5rem;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+/* Título con estilo itálico brutalista */
+.login-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: #000;
+}
+
+/* La barrita decorativa debajo del título */
+.title-underline {
+  height: 8px;
+  width: 80px;
+  background-color: #f0abfc; /* Mantenemos el Fuchsia como acento */
+  margin: 0 auto 2.5rem auto;
+  border: 2px solid #000;
+}
+
+/* Etiquetas de los inputs */
+.login-label {
+  display: block;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+/* Contenedor relativo para los iconos internos */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #000;
+}
+
+/* Inputs con bordes gruesos */
+.login-input {
+  width: 100%;
+  border: 4px solid #000;
+  padding: 0.75rem 0.75rem 0.75rem 2.8rem;
+  font-weight: 700;
+  outline: none;
+  background-color: #fff;
+  transition: background-color 0.2s;
+}
+
+.login-input:focus {
+  background-color: #f5f5f5; /* Gris casi blanco al clickar */
+}
+
+/* Botón de acción principal - AHORA EN GRIS BRUTALISTA */
+.login-submit-btn {
+  width: 100%;
+  background-color: #333333; /* Gris oscuro/carbono */
+  color: #ffffff; /* Texto blanco para contraste */
+  border: 4px solid #000;
+  padding: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  box-shadow: 6px 6px 0px #000;
+  transition: all 0.1s;
+  margin-top: 1rem;
+}
+
+.login-submit-btn:hover {
+  background-color: #444444; /* Gris un poco más claro al pasar el ratón */
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0px #000;
+}
+
+.login-submit-btn:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0px 0px 0px #000;
+}
+
+/* Botón para cambiar entre Login y Registro */
+.switch-auth-btn {
+  margin-top: 2rem;
+  background: none;
+  border: none;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-decoration-color: #f0abfc;
+  color: #000;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.switch-auth-btn:hover {
+  color: #333; /* Cambio a gris oscuro */
+  text-decoration-color: #000;
+}
+
+/* Estilo para los mensajes de error */
+.error-banner {
+  background-color: #000; /* Fondo negro para error serio */
+  color: #ff5252; /* Texto rojo brillante */
+  border: 4px solid #ff5252;
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botón de volver al home */
+.back-home-link {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #000;
+  background: #eee; /* Gris muy suave */
+  padding: 0.5rem 1rem;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px #000;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.back-home-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000;
+}
